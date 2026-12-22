@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quest Board: AI Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F8FBFC;--wash:#E7F1F5;--ink:#21322F;--body:#52635F;--line:#CDDAD9;--blue:#1769E8;--hover:#1055C4;--mist:#EFF2F1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--body);font:400 16px/1.7 Inter,system-ui,sans-serif}
+h1,h2{font-family:Lora,Georgia,serif;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.top{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;align-items:center}
+.brand{display:inline-flex;gap:10px;align-items:center;font:600 22px Lora,Georgia,serif;color:var(--ink);text-decoration:none;min-height:44px}
+.mark{width:32px;height:32px;border-radius:50%;background:linear-gradient(90deg,#9aa6a4 46%,#fff 46% 54%,var(--blue) 54%)}
+.hero{position:relative;text-align:center;padding:88px 20px 56px;background:var(--wash);overflow:hidden}
+.waves{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:radial-gradient(ellipse 45% 40%,#0002,#000 100%);mask:radial-gradient(ellipse 45% 40%,#0002,#000 100%)}
+.hero>*:not(.waves){position:relative}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+.hero>nav{z-index:1}
+h1{margin:0;font-size:inherit}
+.frame{position:relative;display:inline-block;border:1.5px dashed var(--ink);padding:8px 28px;font-size:72px;font-weight:700;white-space:nowrap;color:var(--paper);-webkit-text-stroke:1.4px var(--ink)}
+@supports not (-webkit-text-stroke:1px red){.frame{color:var(--ink)}}
+.h{position:absolute;width:15px;height:15px;background:#fff;border:1px solid var(--ink)}
+.h:nth-of-type(1){left:-8px;top:-8px}.h:nth-of-type(2){right:-8px;top:-8px}.h:nth-of-type(3){left:-8px;bottom:-8px}.h:nth-of-type(4){right:-8px;bottom:-8px}
+.rot{display:block;height:1.5em;margin-top:18px;font-size:68px;color:var(--blue);-webkit-text-stroke:0}
+.caret{display:inline-block;width:2px;height:.9em;background:var(--blue);vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:465px;margin:12px auto 24px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.btn,button,input{font:600 15px Inter,system-ui,sans-serif;border-radius:6px;min-height:48px;padding:10px 18px;border:1px solid var(--ink)}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff}.primary:hover{background:var(--hover)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.arrow{position:absolute;right:100%;top:-6px;width:80px;margin-right:8px}
+.note{font-size:13px;margin:10px 0 28px}
+.dock{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--ink);border:1px solid #6b7b78;border-radius:8px;padding:6px 10px}
+.dock a{color:#fff;font-size:14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
+.dock .mark{width:24px;height:24px}
+.wrap{max-width:1040px;margin:auto;padding:72px 32px 0;scroll-margin:16px}
+.explain{position:relative;max-width:620px;margin:auto;background:#fff;border:1px dashed var(--ink);padding:40px;text-align:center;font-family:Lora,Georgia,serif}
+.explain .h{width:13px;height:13px}.explain h2{font-size:25px;margin:0}
+.eyebrow{font-size:13px;text-align:center;margin:0}
+.title{text-align:center;font-size:34px;margin:4px 0 24px}
+#stage{display:block;width:100%;height:260px;background:#fff;border:1px dashed var(--ink)}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:16px;margin-top:16px;font-size:14px}
+progress{flex:1;min-width:140px;accent-color:var(--blue)}
+#board{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:32px}
+section.card{grid-column:span 4;background:#fff;border:1px solid var(--line);border-radius:12px 16px 12px 14px;padding:24px 18px}
+section.card:nth-child(5n+1){grid-column:span 7;background:var(--wash)}section.card:nth-child(5n+2){grid-column:span 5}section.card:last-child{grid-column:1/-1}
+.card h2{font-size:23px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.card h2 b{font:600 13px Inter,sans-serif;white-space:nowrap}
+.meter{height:3px;background:var(--line)}.meter i{display:block;height:100%;background:var(--blue)}
+label{display:flex;gap:10px;padding:10px 0;min-height:44px;cursor:pointer;border-bottom:1px dashed var(--line)}
+input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;flex:none;margin:3px 0 0;accent-color:var(--blue)}
+small{display:block;font-size:12px}.done span{text-decoration:line-through}
+dialog{border:1px solid var(--ink);border-radius:12px;width:min(440px,calc(100vw - 40px));padding:24px;color:var(--body);background:#fff}
+dialog input{width:100%;margin:6px 0}dialog button{margin-top:6px}dialog::backdrop{background:#21322fbb}
+footer{background:var(--mist);border-top:1px solid var(--line);margin-top:72px;padding:48px 20px;text-align:center}
+.bit{position:fixed;top:-12px;width:8px;height:14px;z-index:9;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(900deg)}}
+@media(max-width:900px){section.card:nth-child(n){grid-column:span 6}section.card:last-child{grid-column:1/-1}}
+@media(max-width:767px){.hero{padding-top:75px}.top{height:60px}.wrap{padding:56px 20px 0}.frame{font-size:44px;padding:6px 16px}.rot{font-size:46px}.h{width:12px;height:12px}.arrow,.dock .wide{display:none}.explain{padding:25px}section.card:nth-child(n){grid-column:1/-1}}
+@media(max-width:420px){.frame{font-size:38px;padding:4px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}.bit{display:none}}
+</style></head><body id="top">
+<header class="top"><a class="brand" href="#top"><span class="mark"></span>Quest Board</a></header>
+<div class="hero"><svg class="waves" viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M0 20C200 -15 400 55 600 20S1000 -15 1200 20"/><path d="M0 46C200 11 400 81 600 46S1000 11 1200 46"/><path d="M0 72C200 37 400 107 600 72S1000 37 1200 72"/><path d="M0 98C200 63 400 133 600 98S1000 63 1200 98"/><path d="M0 124C200 89 400 159 600 124S1000 89 1200 124"/><path d="M0 150C200 115 400 185 600 150S1000 115 1200 150"/><path d="M0 176C200 141 400 211 600 176S1000 141 1200 176"/><path d="M0 202C200 167 400 237 600 202S1000 167 1200 202"/><path d="M0 228C200 193 400 263 600 228S1000 193 1200 228"/><path d="M0 254C200 219 400 289 600 254S1000 219 1200 254"/><path d="M0 280C200 245 400 315 600 280S1000 245 1200 280"/><path d="M0 306C200 271 400 341 600 306S1000 271 1200 306"/><path d="M0 332C200 297 400 367 600 332S1000 297 1200 332"/><path d="M0 358C200 323 400 393 600 358S1000 323 1200 358"/><path d="M0 384C200 349 400 419 600 384S1000 349 1200 384"/><path d="M0 410C200 375 400 445 600 410S1000 375 1200 410"/><path d="M0 436C200 401 400 471 600 436S1000 401 1200 436"/><path d="M0 462C200 427 400 497 600 462S1000 427 1200 462"/><path d="M0 488C200 453 400 523 600 488S1000 453 1200 488"/><path d="M0 514C200 479 400 549 600 514S1000 479 1200 514"/><path d="M0 540C200 505 400 575 600 540S1000 505 1200 540"/><path d="M0 566C200 531 400 601 600 566S1000 531 1200 566"/><path d="M0 592C200 557 400 627 600 592S1000 557 1200 592"/><path d="M0 618C200 583 400 653 600 618S1000 583 1200 618"/><path d="M0 644C200 609 400 679 600 644S1000 609 1200 644"/><path d="M0 670C200 635 400 705 600 670S1000 635 1200 670"/><path d="M0 696C200 661 400 731 600 696S1000 661 1200 696"/></svg>
+<h1 aria-label="Everyday goals. Checklist, tracker and roadmap."><span class="frame" aria-hidden="true">Everyday goals<i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i></span><span class="rot" aria-hidden="true"><span id="word">Checklist</span><span class="caret"></span></span></h1>
+<p class="lead">Your path to AI web development. Tick off what you learn, verify it by email and keep the date.</p>
+<div class="row"><span style="position:relative"><svg class="arrow" viewBox="0 0 80 50" fill="none" stroke="#21322F" stroke-dasharray="4 4" aria-hidden="true"><path d="M2 8Q30 50 76 32M66 30l10 2-7 8"/></svg><a class="btn primary" href="#goals">Start checking</a></span><button id="hist">Your history</button></div>
+<p class="note">One small step at a time.</p>
+<nav class="dock" aria-label="Sections"><span class="mark"></span><a class="wide" href="#top">Home</a><a href="#goals">Goals</a><a href="#about">About</a></nav></div>
+<main><div class="wrap" id="about"><div class="explain"><i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i><i class="h" aria-hidden="true"></i><h2>How does verification work?</h2><p>Tick the goals you have finished. Each one records the time.</p><p>Then ask for a six-digit code and enter it to confirm them together.</p><p><em>A little progress now. More confidence later.</em></p></div></div>
+<div class="wrap" id="goals"><p class="eyebrow">YOUR LEARNING PATH</p><h2 class="title">A clear page, one goal at a time.</h2>
+<canvas id="stage" aria-label="Animated 3D robots"></canvas>
+<div class="tools"><b id="count"></b><progress id="prog" value="0" aria-label="Verified goals"></progress><button class="primary" id="verify">Verify by email</button></div>
+<div id="board"></div></div></main>
+<footer><span class="brand"><span class="mark"></span>Quest Board</span><p>A little care for every goal.</p><a class="btn" href="#top">Back to top</a></footer>
+<dialog id="dlg"><h2>Verify your goals</h2><p id="msg" role="status"></p><input id="email" type="email" placeholder="you@example.com" aria-label="Email"><button id="send">Send code</button><input id="code" inputmode="numeric" maxlength="6" placeholder="6-digit code" aria-label="Code"><button class="primary" id="check">Confirm code</button> <button id="close">Close</button></dialog>
+<dialog id="hdlg"><h2>Your history</h2><div id="hlist"></div><form method="dialog"><button>Close history</button></form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const G={
+"Languages":"Python|C++|Java|TypeScript|SQL",
+"Data structures and algorithms":"Arrays|Trees|Graphs|Hash maps|Big-O notation",
+"Databases":"PostgreSQL|NoSQL|MongoDB|Redis|Pinecone|pgvector",
+"Systems and design":"Memory, threads and concurrency|HTTP and REST APIs|Distributed systems|Object-oriented design|Microservices|Caching|Load balancing|Design patterns",
+"Math":"Linear algebra: matrices, vectors, dot products|Calculus: derivatives and gradients for backpropagation|Probability and statistics",
+"Machine learning":"Regression|Decision trees|Random forests|Clustering|Precision, recall and overfitting",
+"Deep learning and AI":"Neural networks in PyTorch|CNNs for vision|Transformers for language|NLP and LLMs|RAG|AI agents|MLOps and AI deployment",
+"Frontend":"HTML5|CSS Flexbox, Grid and Tailwind|JavaScript ES6+, async/await, Fetch|React|Next.js: server rendering and streaming UI|TypeScript for web and AI tooling",
+"Backend and auth":"Node.js (Express/NestJS) or Python FastAPI|PostgreSQL with Prisma or Drizzle|Authentication with Auth.js or Clerk",
+"AI web integration":"LLM APIs: OpenAI, Anthropic, Gemini|Rate limit handling|Token streaming with SSE or WebSockets|Vercel AI SDK or LangChain.js|Embeddings and RAG with pgvector or Pinecone|Structured outputs and function calling",
+"Deployment and security":"Deploy on Vercel, AWS or Render|Manage serverless timeouts and API costs|Cache AI answers with Upstash Redis|Rate limit your users|Defend against prompt injection"};
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.quest||"{}")}catch(e){}
+const save=()=>{try{localStorage.quest=JSON.stringify(S)}catch(e){}};
+const fmt=t=>new Date(t).toLocaleString();
+const pending=()=>Object.keys(S).filter(k=>!S[k].v);
+for(const [cat,list] of Object.entries(G)){
+ const s=document.createElement("section");s.className="card";s.innerHTML=`<h2>${cat}<b></b></h2><div class="meter"><i></i></div>`;
+ for(const n of list.split("|")){
+  const id=cat+":"+n,l=document.createElement("label");
+  l.innerHTML=`<input type="checkbox"><div><span></span><small></small></div>`;
+  l.querySelector("span").textContent=n;l.dataset.id=id;
+  l.firstChild.onchange=e=>{e.target.checked?S[id]={t:Date.now()}:delete S[id];save();paint();if(e.target.checked)cheer(25)};
+  s.append(l)}
+ $("board").append(s)}
+function paint(){
+ const all=document.querySelectorAll("label");let done=0;
+ all.forEach(l=>{const g=S[l.dataset.id],c=l.firstChild;c.checked=!!g;c.disabled=!!(g&&g.v);l.classList.toggle("done",!!(g&&g.v));
+  if(g&&g.v)done++;
+  l.querySelector("small").textContent=g?`Completed ${fmt(g.t)}. ${g.v?(g.demo?"Demo verified ":"Email verified ")+fmt(g.v):"Waiting for verification"}`:""});
+ document.querySelectorAll("section.card").forEach(x=>{const n=x.querySelectorAll("label").length,d=x.querySelectorAll(".done").length;x.querySelector("h2 b").textContent=d+" / "+n;x.querySelector(".meter i").style.width=d/n*100+"%"});
+ $("count").textContent=`${done} of ${all.length} verified`;$("prog").max=all.length;$("prog").value=done;
+ $("verify").textContent=`Verify by email (${pending().length})`;$("verify").disabled=!pending().length}
+function cheer(n){party=Date.now()+1800;for(let i=0;i<n;i++){const b=document.createElement("i");b.className="bit";b.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()*.5}s`;document.body.append(b);setTimeout(()=>b.remove(),3200)}}
+
+let demo=true,otp=null,ids=[];
+const ready=fetch("api/health").then(r=>r.json()).then(j=>demo=!j.ok).catch(()=>{});
+const say=t=>$("msg").textContent=t;
+async function api(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+$("verify").onclick=async()=>{await ready;ids=pending();otp=null;$("code").value="";say(demo?"Demo mode: no mail server found, so the code appears here.":"We will email you a 6-digit code.");$("dlg").showModal()};
+$("close").onclick=()=>$("dlg").close();
+$("send").onclick=async()=>{
+ if(!$("email").value||!$("email").checkValidity())return say("Enter a valid email address.");
+ $("send").disabled=true;
+ try{if(demo){otp={c:String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000),x:Date.now()+3e5};say("Demo code (no email sent): "+otp.c)}
+  else{await api("api/send",{email:$("email").value,ids});say("Code sent. It expires in 5 minutes.")}}
+ catch(e){say(e.message)}
+ $("send").disabled=false};
+$("check").onclick=async()=>{
+ try{let at=Date.now(),ok=ids;
+  if(demo){if(!otp||at>otp.x||$("code").value!==otp.c)throw Error("Wrong or expired code. Send a new one.")}
+  else({at,ids:ok}=await api("api/verify",{email:$("email").value,code:$("code").value}));
+  ok.forEach(k=>{if(S[k]){S[k].v=at;S[k].demo=demo}});save();paint();$("dlg").close();cheer(150)}
+ catch(e){say(e.message)}};
+
+let party=0;
+(function robots(){
+ if(!window.THREE)return;
+ const cv=$("stage"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x553388,1));const d=new THREE.DirectionalLight(0xffffff,.6);d.position.set(3,5,4);sc.add(d);
+ const mesh=(geo,col,p,x,y,z=0)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:.35}));m.position.set(x,y,z);p.add(m);return m};
+ const ball=r=>new THREE.SphereGeometry(r,24,18),box=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
+ const bots=[0xffd23f,0x2ee6a6,0x39c6ff].map((col,i)=>{
+  const g=new THREE.Group();g.position.x=(i-1)*2.4;sc.add(g);
+  mesh(new THREE.CylinderGeometry(.45,.6,.9,24),col,g,0,0);
+  const head=mesh(ball(.55),col,g,0,.95);
+  mesh(box(.75,.34,.2),0x1d1145,head,0,.04,.46);
+  const eyes=[-.17,.17].map(x=>mesh(ball(.08),0xffffff,head,x,.05,.57));
+  mesh(box(.06,.35,.06),0x1d1145,head,0,.65,0);mesh(ball(.12),0xff4f9a,head,0,.85,0);
+  const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.55,.3,0);g.add(a);mesh(box(.18,.7,.18),col,a,0,-.3);mesh(ball(.17),0xff4f9a,a,0,-.7);return a});
+  [-.25,.25].forEach(x=>mesh(box(.28,.45,.35),0x1d1145,g,x,-.65));
+  return{g,head,arms,eyes}});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,.4,Math.max(6.5,12/cam.aspect));cam.lookAt(0,.3,0);cam.updateProjectionMatrix()};
+ addEventListener("resize",size);size();
+ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ (function loop(ms){
+  const t=calm?0:ms/1000||0,p=!calm&&Date.now()<party;
+  bots.forEach((b,i)=>{const k=t*(p?9:2)+i*2;
+   b.g.position.y=Math.abs(Math.sin(k))*(p?.7:.12);
+   b.g.rotation.y=p?k*.7:Math.sin(t+i)*.45;
+   b.head.rotation.z=Math.sin(k*.7)*.15;
+   b.arms[0].rotation.z=p?-2.6:-.25-Math.sin(k)*.15;
+   b.arms[1].rotation.z=p?2.6:i===1?2.2+Math.sin(t*6)*.4:.25;
+   b.eyes.forEach(e=>e.scale.y=Math.sin(t*1.7+i)>.98?.1:1)});
+  R.render(sc,cam);requestAnimationFrame(loop)})(0)
+})();
+$("hist").onclick=()=>{const L=$("hlist");L.textContent="";const d=Object.entries(S).filter(e=>e[1].v).sort((a,b)=>b[1].v-a[1].v);
+ if(!d.length)L.textContent="No verified goals yet. Tick one and verify it.";
+ for(const[k,g]of d){const e=document.createElement("p");e.textContent=`${k}. Completed ${fmt(g.t)}${g.demo?" (demo)":""}`;L.append(e)}$("hdlg").showModal()};
+(function type(){const W=["Checklist","Tracker","Roadmap"],rm=matchMedia("(prefers-reduced-motion:reduce)");let i=0,n=W[0].length,del=true;
+ function step(){let wait=del?45:85;
+  if(rm.matches){i=0;n=W[0].length;del=true;$("word").textContent=W[0];return setTimeout(step,500)}
+  if(document.hidden)return setTimeout(step,500);
+  n+=del?-1:1;$("word").textContent=W[i].slice(0,n);
+  if(del&&!n){del=false;i=(i+1)%W.length;wait=250}else if(!del&&n===W[i].length){del=true;wait=1800}
+  setTimeout(step,wait)}
+ setTimeout(step,1800)})();
+paint();
+</script></body></html>
